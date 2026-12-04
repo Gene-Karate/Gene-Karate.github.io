@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach Gene Kata</title>
-<meta name="description" content="Coach Gene, full-time competitive karate kata coach in Penang. STORM Karate Club. Shito-ryu and Ryuei-ryu. Classes from age 8 and a High Performance Prep-Class.">
+<meta name="description" content="Coach Gene, full-time competitive karate coach in Penang specialising in kata. STORM Karate Club, Jelutong and George Town. Former MAKAF and SUKMA gold medallist.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,7 +94,7 @@ h1 .brushword{font-size:1.18em;display:inline-block;transform:rotate(-4deg);marg
 /* results */
 .res{background:var(--mist);position:relative}
 .res h2{margin-bottom:34px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .stat{display:flex;gap:16px;align-items:flex-start;padding:6px 22px}
 .stat+.stat{border-left:2px solid #d4d4d0}
 .stat .ic{width:66px;height:66px;border-width:4px}
@@ -123,6 +123,32 @@ h1 .brushword{font-size:1.18em;display:inline-block;transform:rotate(-4deg);marg
 .squad b{font:800 21px "Baloo 2","PingFang SC",sans-serif;color:var(--org2);display:block}
 .squad p{color:#d9d9d9}
 
+.cnote{margin-top:auto;padding:12px 14px;background:#fff4e8;border-left:4px solid var(--org);font-size:15px;font-weight:600}
+/* achievements */
+.ach{background:var(--mist)}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,auto)) minmax(0,1fr);gap:4px 0;margin:28px 0 34px;background:var(--ink);color:#fff;border-radius:6px;overflow:hidden}
+.tally div{padding:16px 22px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #333}
+.tally div:last-child{border-right:0}
+.tally b{font:800 clamp(30px,3.4vw,42px)/1 "Baloo 2",sans-serif;color:var(--org2);white-space:nowrap}
+.tally b.t-g{color:var(--sun)}
+.tally span{font-size:14px;color:#cfcfcf}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.lvl+.lvl{margin-top:28px}
+.lvl h3{font-size:22px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.al{list-style:none;margin:0;padding:0}
+.ar{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #dcdcd8}
+.md{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif;color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.md-g{background:linear-gradient(#ffd75a,#e3a800)}
+.md-s{background:linear-gradient(#eef0f3,#aeb3bb)}
+.md-b{background:linear-gradient(#f0b07a,#b86a2c)}
+.md-p{background:var(--ink);color:var(--org2)}
+.md-c{background:#fff;border:2px solid var(--ink)}
+.ev b{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.ev span{font-size:14px;color:var(--grey)}
+.rs{font:800 15px "Baloo 2",sans-serif;white-space:nowrap}
+.rs-g{color:#a67600}.rs-s{color:#6b7078}.rs-b{color:#9a5420}.rs-p{color:var(--org)}.rs-c{color:var(--grey)}
+@media(max-width:860px){.levels{grid-template-columns:minmax(0,1fr)}.tally{grid-template-columns:repeat(4,minmax(0,1fr))}.tally div:last-child{grid-column:1/-1;border-top:1px solid #333}.tally div:nth-child(4){border-right:0}}
+@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.tally div:nth-child(2){border-right:0}.tally div:nth-child(n+3){border-top:1px solid #333}}
 /* register */
 .reg{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .reg::before,.reg::after{content:"";position:absolute;height:26px;width:60%;background:var(--org);transform:rotate(-8deg);opacity:.9}
@@ -143,7 +169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer .brand{margin:0;color:#fff;font-size:17px}
 footer .brand img{width:36px;height:36px}
 
-@media(max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.stat:nth-child(3){border-left:0}}
+@media(max-width:980px){.stats{grid-template-columns:minmax(0,1fr);row-gap:0}.stat{padding:14px 0}.stat+.stat{border-left:0;border-top:2px solid #d4d4d0}}
 @media(max-width:860px){.slab .wrap,.two{grid-template-columns:minmax(0,1fr)}.portrait{margin-inline:auto}.classes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.links{display:none}.stats{grid-template-columns:minmax(0,1fr)}.stat{padding:14px 0}.stat+.stat{border-left:0;border-top:2px solid #d4d4d0}.steps{grid-template-columns:minmax(0,1fr)}.card{box-shadow:6px 6px 0 var(--org)}.squad{grid-template-columns:minmax(0,1fr)}.art img{object-position:38% 30%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta::before{transition:none}h1 .brushword{animation:none!important}}
@@ -170,6 +196,7 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
       <a href="#about"><span lang="en">About</span><span lang="zh">关于</span></a>
       <a href="#results"><span lang="en">Results</span><span lang="zh">成绩</span></a>
       <a href="#classes"><span lang="en">Classes</span><span lang="zh">课程</span></a>
+      <a href="#achievements"><span lang="en">Achievements</span><span lang="zh">成绩记录</span></a>
       <a href="#register"><span lang="en">Register</span><span lang="zh">报名</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language">
@@ -184,16 +211,15 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
   <div class="slab">
     <div class="wrap">
       <div>
-        <h1><span lang="en">Competitive <span class="brushword">Kata</span> coaching in Penang</span><span lang="zh">槟城<span class="brushword">竞技型</span>空手道训练</span></h1>
+        <h1><span lang="en">Competitive karate coaching in Penang, specialising in <span class="brushword">kata</span></span><span lang="zh">槟城竞技空手道训练，专攻<span class="brushword">型</span></span></h1>
         <p class="tagline"><span class="sw-org"><span lang="en">Coached by Gene · former national backup athlete</span><span lang="zh">Gene 教练 · 前国家后备队选手</span></span></p>
-        <p class="lead"><span lang="en">I take students from 8 years old and build them toward state and national kata competition, and teach them real Shito-ryu and Ryuei-ryu karate, not just a sport routine.</span><span lang="zh">我招收 8 岁以上的学生，循序培养他们走向州级与全国型比赛；同时教他们真正的糸东流与劉衛流空手道，而不只是比赛套路。</span></p>
+        <p class="lead"><span lang="en">I train students toward state and national-level performance in kata competition, and teach them Shito-ryu and Ryuei-ryu karate, not just a sport routine.</span><span lang="zh">我培养学生在型比赛中达到州级与全国水平，并教授糸东流与劉衛流空手道，而不只是比赛套路。</span></p>
       </div>
       <div class="act">
         <a class="cta js-form" href="#register" id="cta-top"><svg aria-hidden="true"><use href="#i-cal"/></svg><span lang="en">Register interest</span><span lang="zh">登记报名意向</span></a>
         <div class="facts">
           <span><b>STORM Karate Club</b></span>
-          <span lang="en">Jelutong, Penang</span><span lang="zh">槟城日落洞</span>
-          <span lang="en">Kata only</span><span lang="zh">专攻型</span>
+          <span lang="en">Jelutong &amp; George Town, Penang</span><span lang="zh">槟城日落洞 &amp; 乔治市</span>
         </div>
       </div>
     </div>
@@ -215,8 +241,7 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
   <div>
     <p class="body"><span lang="en">I competed as a kata athlete up to the national backup team. Today I coach full-time, and I teach every group myself, on the mat. My students learn the core concepts behind each kata, so their performance holds up under pressure and their karate keeps growing after competition.</span><span lang="zh">我曾以型选手身份入选国家后备队。如今我全职执教，每一班都由我亲自在道场上指导。学生学习每个型背后的核心原理，因此在比赛压力下依然稳定，比赛之后，他们的空手道也继续成长。</span></p>
     <dl class="lineage">
-      <div><span class="ic"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><dt><span lang="en">Styles taught</span><span lang="zh">教授流派</span></dt><dd><span lang="en">Shito-ryu kata · Ryuei-ryu kata</span><span lang="zh">糸东流型 · 劉衛流型</span></dd></div>
-      <div><span class="ic"><svg aria-hidden="true"><use href="#i-torii"/></svg></span><dt><span lang="en">Reference teachers</span><span lang="zh">技术参考师范</span></dt><dd>Soke Inoue Yoshimi · Shihan Tsuguo Sakumoto</dd></div>
+      <div><span class="ic"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><dt><span lang="en">Styles taught</span><span lang="zh">教授流派</span></dt><dd><span lang="en">Shotokan as the foundation; Shito-ryu &amp; Ryuei-ryu kata at deeper levels</span><span lang="zh">以松涛馆流打基础；进阶学习糸东流与劉衛流型</span></dd></div>
       <div><span class="ic"><svg aria-hidden="true"><use href="#i-belt"/></svg></span><dt><span lang="en">Club</span><span lang="zh">道馆</span></dt><dd><span lang="en">STORM Karate Club (registered)</span><span lang="zh">STORM Karate Club（注册道馆）</span></dd></div>
     </dl>
   </div>
@@ -227,11 +252,9 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
     <h2><span lang="en">Results from the <span class="brushword">current squad</span></span><span lang="zh"><span class="brushword">现役队伍</span>成绩</span></h2>
     <div class="stats">
       <div class="stat"><span class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><div><div class="n">Top <i>5</i></div><p><span lang="en">National ranking for the high-performance squad, within about a year of training</span><span lang="zh">高水平队伍训练约一年，全国排名前五</span></p></div></div>
-      <div class="stat"><span class="ic"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><div><div class="n"><i>1st</i> &amp; 3rd</div><p><span lang="en">National champion and 3rd placings across several 2026 competitions</span><span lang="zh">2026 年多项比赛获全国冠军及季军</span></p></div></div>
       <div class="stat"><span class="ic"><svg aria-hidden="true"><use href="#i-medal"/></svg></span><div><div class="n">U14 <i>3rd</i></div><p><span lang="en">National placing in the Under-14 division</span><span lang="zh">全国 14 岁以下组季军</span></p></div></div>
       <div class="stat"><span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><div><div class="n">WKF <i>2027</i></div><p><span lang="en">Team competing at the WKF Karate One Youth League, Manila, Feb 2027</span><span lang="zh">2027 年 2 月出征马尼拉 WKF Karate One 青年联赛</span></p></div></div>
     </div>
-    <p class="foot"><span lang="en">Students compete at MAKAF, SUKMA and MSSM level. Athletes are not named here to protect their privacy.</span><span lang="zh">学生参加 MAKAF、SUKMA 及 MSSM 级别赛事。为保护学生隐私，此处不公开姓名。</span></p>
   </div>
 </section>
 
@@ -243,9 +266,8 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
       <div class="price ask"><span class="sw-sun"><span lang="en">Fees on enquiry</span><span lang="zh">学费请咨询</span></span></div>
       <ul>
         <li><span lang="en">Ages 8+, beginners welcome</span><span lang="zh">8 岁以上，欢迎初学者</span></li>
-        <li><span lang="en">Kata fundamentals in a group class</span><span lang="zh">团体课，打好型的基本功</span></li>
+        <li><span lang="en">Fundamentals of sports karate: basics, kumite and kata</span><span lang="zh">竞技空手道基础：基本功、组手与型</span></li>
         <li><span lang="en">Coached by Gene</span><span lang="zh">由 Gene 教练亲自指导</span></li>
-        <li><span lang="en">Held at a partner learning centre in Penang</span><span lang="zh">于槟城合作学习中心上课</span></li>
       </ul>
     </article>
     <article class="card">
@@ -253,15 +275,28 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
       <div class="price ask"><span class="sw-sun"><span lang="en">Fees on enquiry</span><span lang="zh">学费请咨询</span></span></div>
       <ul>
         <li><span lang="en">Two to three 2-hour sessions every week</span><span lang="zh">每周两至三堂，每堂 2 小时</span></li>
-        <li><span lang="en">Maximum 12 students</span><span lang="zh">每班最多 12 人</span></li>
+        <li><span lang="en">Small-group training, maximum 4 students per group</span><span lang="zh">小班训练，每组最多 4 人</span></li>
         <li><span lang="en">Ages 11+, intermediate level; entry by trial</span><span lang="zh">11 岁以上，中级程度；需参加试训入选</span></li>
       </ul>
+      <p class="cnote"><span lang="en">For students and parents aiming to compete at national and international level.</span><span lang="zh">适合志在参加全国及国际赛事的学生与家长。</span></p>
     </article>
   </div>
-  <div class="squad">
-    <span class="ic"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span>
-    <div><b><span lang="en">High-Performance squad</span><span lang="zh">高水平集训队</span></b>
-    <p><span lang="en">Three sessions a week for national and international competition. By selection from the Prep-Class only.</span><span lang="zh">每周三堂，备战全国及国际赛事。仅从预备班选拔，不公开报名。</span></p></div>
+</section>
+
+<section id="achievements" class="band ach">
+  <div class="wrap">
+    <h2><span lang="en">Coach Gene's <span class="brushword">achievements</span></span><span lang="zh">Gene 教练的<span class="brushword">比赛成绩</span></span></h2>
+    <div class="tally">
+      <div><b>21</b><span lang="en">medals</span><span lang="zh">枚奖牌</span></div>
+      <div><b class="t-g">10</b><span lang="en">gold</span><span lang="zh">金牌</span></div>
+      <div><b>9</b><span lang="en">silver</span><span lang="zh">银牌</span></div>
+      <div><b>2</b><span lang="en">bronze</span><span lang="zh">铜牌</span></div>
+      <div><b>5th</b><span lang="en">WKF Junior Worlds 2011</span><span lang="zh">2011 WKF 世青赛</span></div>
+    </div>
+    <div class="levels">
+      <div class="col"><div class="lvl"><h3><span lang="en">International</span><span lang="zh">国际赛</span></h3><ol class="al"><li class="ar"><span class="md md-b" aria-hidden="true">B</span><div class="ev"><b>17th ASEAN University Games, Palembang, Indonesia</b><span>Team Kata · 2014</span></div><span class="rs rs-b">Bronze</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Individual Kata · Dec 2013</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Individual Kata · Dec 2012</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>Malacca 750 Years International Championship</b><span>Mixed Team Kata · Dec 2012</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>Malacca 750 Years International Championship</b><span>Individual Kata · Dec 2012</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-b" aria-hidden="true">B</span><div class="ev"><b>AKF Junior Championships, Hong Kong</b><span>Team Kata · Jul 2012</span></div><span class="rs rs-b">Bronze</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Team Kata · Dec 2011</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-p" aria-hidden="true">5</span><div class="ev"><b>7th WKF Junior World Championships</b><span>Team Kata · Oct 2011</span></div><span class="rs rs-p">5th place</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Team Kata · Dec 2010</span></div><span class="rs rs-s">Silver</span></li></ol></div><div class="lvl"><h3><span lang="en">International participation</span><span lang="zh">国际赛参赛</span></h3><ol class="al"><li class="ar"><span class="md md-c" aria-hidden="true">✓</span><div class="ev"><b>K1 WKF Premier League, Jakarta</b><span>Individual Kata · Jun 2013</span></div><span class="rs rs-c">Competed</span></li><li class="ar"><span class="md md-c" aria-hidden="true">✓</span><div class="ev"><b>K1 WKF Premier League, Jakarta</b><span>Individual Kata · Jun 2012</span></div><span class="rs rs-c">Competed</span></li></ol></div></div>
+      <div class="col"><div class="lvl"><h3><span lang="en">National</span><span lang="zh">全国赛</span></h3><ol class="al"><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>SUKIPT (Sukan IPT)</b><span>Individual Kata · 2016</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>MASUM (Majlis Sukan Universiti Malaysia)</b><span>Individual Kata · 2015</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>24th MAKAF Junior</b><span>Individual Kata · Aug 2014</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>MASUM (Majlis Sukan Universiti Malaysia)</b><span>Individual Kata · 2014</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>23rd MAKAF Junior</b><span>Individual Kata · 2013</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>SUKMA XV, Pahang</b><span>Team Kata · Jul 2012</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>22nd MAKAF Junior</b><span>Team Kata · Mar 2012</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>31st MAKAF Senior</b><span>Team Kata · May 2011</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>21st MAKAF Junior</b><span>Team Kata · Mar 2011</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>20th MAKAF Junior</b><span>Team Kata · 2010</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>19th MAKAF Junior</b><span>Individual Kata · Jul 2009</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>19th MAKAF Junior</b><span>Team Kata · Jul 2009</span></div><span class="rs rs-s">Silver</span></li></ol></div><div class="lvl"><h3><span lang="en">State</span><span lang="zh">州赛</span></h3><ol class="al"><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>SUKPEN IV (Sukan Pulau Pinang)</b><span>Team Kata · Dec 2009</span></div><span class="rs rs-g">Gold</span></li></ol></div></div>
+    </div>
   </div>
 </section>
 
@@ -283,7 +318,7 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
 <footer class="band">
   <div class="wrap">
     <span class="brand"><img src="assets/logo.png" alt="" width="36" height="36">Coach Gene · STORM Karate Club</span>
-    <span lang="en">Jelutong, Penang, Malaysia</span><span lang="zh">马来西亚槟城日落洞</span>
+    <span lang="en">Jelutong &amp; George Town, Penang, Malaysia</span><span lang="zh">马来西亚槟城日落洞 &amp; 乔治市</span>
   </div>
 </footer>
 
