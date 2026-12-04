@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach Gene Kata</title>
-<meta name="description" content="Coach Gene, full-time competitive karate coach in Penang specialising in kata. STORM Karate Club, Jelutong and George Town. Former MAKAF and SUKMA gold medallist.">
+<meta name="description" content="Your child, coached by an ex-national champion. Coach Gene: AKF Asian Junior bronze, WKF Junior Worlds, SUKMA gold, 4x MAKAF Junior champion. Foundational karate class from age 8 in Jelutong and George Town, Penang. Free trial class.">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +61,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .art::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,var(--ink))}
 .slab{position:relative;z-index:2;margin-top:clamp(-90px,-6vw,-40px);padding:0 max(5vw,16px) 34px}
 .slab .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px 48px;align-items:end}
-h1{font-size:clamp(40px,6.4vw,76px);color:#fff}
+h1{font-size:clamp(38px,5.6vw,72px);color:#fff;grid-column:1/-1}
 h1 .brushword{font-size:1.18em;display:inline-block;transform:rotate(-4deg);margin:0 .08em;text-shadow:0 3px 0 var(--ink)}
 .tagline{margin-top:18px;font:700 clamp(17px,1.8vw,21px)/1.3 "Baloo 2","PingFang SC",sans-serif;color:#fff}
 .tagline span.sw-org{padding:2px 6px}
@@ -73,6 +73,10 @@ h1 .brushword{font-size:1.18em;display:inline-block;transform:rotate(-4deg);marg
 .cta svg{width:22px;height:22px}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#cfcfcf}
 .facts b{color:#fff}
+.chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--org);color:var(--ink);font:800 15px/1.2 "Baloo 2","PingFang SC",sans-serif;padding:7px 12px;border-radius:4px;transform:skew(-6deg)}
+.chips li:first-child{background:var(--sun)}
+.trialnote{font-size:14px;color:#cfcfcf;margin-top:-4px}
 .mist{display:block;width:100%;height:clamp(90px,12vw,170px);background:var(--ink)}
 
 /* about */
@@ -104,9 +108,20 @@ h1 .brushword{font-size:1.18em;display:inline-block;transform:rotate(-4deg);marg
 .stat p{margin-top:6px;font-size:15px;color:var(--ink2);line-height:1.45}
 .res .foot{margin-top:30px;font-size:15px;color:var(--grey)}
 
+.rec{margin-top:26px;font-size:17px}
+.rec b{color:var(--org)}
+.rec a{font-weight:700;margin-left:6px}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.out{border-top:4px solid var(--ink);padding-top:18px;display:grid;gap:10px}
+.out h3{font-size:24px}
+.out p{color:var(--ink2)}
 /* classes */
-.classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.classes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:24px;margin-top:34px}
 .card{background:#fff;border:2px solid var(--ink);border-radius:6px;padding:0 26px 26px;display:flex;flex-direction:column;gap:16px;box-shadow:8px 8px 0 var(--org)}
+.card.main{border-width:3px;box-shadow:10px 10px 0 var(--org);position:relative}
+.card.main .cta{align-self:flex-start;margin-top:6px}
+.card.side{box-shadow:6px 6px 0 #c9c9c5}
+.badge{position:absolute;top:-14px;right:18px;z-index:2;background:var(--sun);color:var(--ink);font:800 15px "Baloo 2","PingFang SC",sans-serif;padding:4px 12px;border-radius:4px;transform:rotate(3deg)}
 .card .head{margin:0 -26px;padding:16px 26px;min-height:80px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .card .step{font:800 15px "Baloo 2","PingFang SC",sans-serif;color:var(--org2)}
 .card h3{margin-top:4px}
@@ -175,7 +190,7 @@ footer .brand{margin:0;color:#fff;font-size:17px}
 footer .brand img{width:36px;height:36px}
 
 @media(max-width:980px){.stats{grid-template-columns:minmax(0,1fr);row-gap:0}.stat{padding:14px 0}.stat+.stat{border-left:0;border-top:2px solid #d4d4d0}}
-@media(max-width:860px){.slab .wrap,.two{grid-template-columns:minmax(0,1fr)}.portrait{margin-inline:auto}.classes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.outs{grid-template-columns:minmax(0,1fr)}.slab .wrap,.two{grid-template-columns:minmax(0,1fr)}.portrait{margin-inline:auto}.classes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.links{display:none}.stats{grid-template-columns:minmax(0,1fr)}.stat{padding:14px 0}.stat+.stat{border-left:0;border-top:2px solid #d4d4d0}.steps{grid-template-columns:minmax(0,1fr)}.card{box-shadow:6px 6px 0 var(--org)}.squad{grid-template-columns:minmax(0,1fr)}.art img{object-position:38% 30%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta::before{transition:none}h1 .brushword{animation:none!important}}
 @keyframes stamp{from{transform:rotate(-4deg) scale(1.35);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
@@ -198,9 +213,9 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="STORM Karate Club logo" width="44" height="44"><span lang="en">Coach Gene</span><span lang="zh">Gene 教练</span></a>
     <div class="links">
-      <a href="#about"><span lang="en">About</span><span lang="zh">关于</span></a>
       <a href="#results"><span lang="en">Results</span><span lang="zh">成绩</span></a>
       <a href="#classes"><span lang="en">Classes</span><span lang="zh">课程</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="zh">关于</span></a>
       <a href="#achievements"><span lang="en">Achievements</span><span lang="zh">成绩记录</span></a>
       <a href="#register"><span lang="en">Register</span><span lang="zh">报名</span></a>
     </div>
@@ -215,13 +230,19 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
   <div class="art"><img src="assets/hero.jpg" alt="STORM Karate Club students in white gi throwing punches and a kick" width="1254" height="462" fetchpriority="high"></div>
   <div class="slab">
     <div class="wrap">
+      <h1><span lang="en">Your child, coached by an ex-National <span class="brushword">Champion</span></span><span lang="zh">您的孩子，由前全国<span class="brushword">冠军</span>亲自指导</span></h1>
       <div>
-        <h1><span lang="en">Competitive karate coaching in Penang, specialising in <span class="brushword">kata</span></span><span lang="zh">槟城竞技空手道训练，专攻<span class="brushword">型</span></span></h1>
-        <p class="tagline"><span class="sw-org"><span lang="en">Coached by Gene · former national backup athlete</span><span lang="zh">Gene 教练 · 前国家后备队选手</span></span></p>
-        <p class="lead"><span lang="en">I train students toward state and national-level performance in kata competition, and teach them Shito-ryu and Ryuei-ryu karate, not just a sport routine.</span><span lang="zh">我培养学生在型比赛中达到州级与全国水平，并教授糸东流与劉衛流空手道，而不只是比赛套路。</span></p>
+        <ul class="chips">
+          <li><span lang="en">Asian Junior Championship bronze (AKF 2010)</span><span lang="zh">亚洲青少年锦标赛铜牌（AKF 2010）</span></li>
+          <li><span lang="en">WKF Junior World Championships 2011 · 5th</span><span lang="zh">2011 WKF 世界青少年锦标赛 · 第五名</span></li>
+          <li><span lang="en">SUKMA gold 2012</span><span lang="zh">2012 SUKMA 金牌</span></li>
+          <li><span lang="en">4× MAKAF Junior champion</span><span lang="zh">4 届 MAKAF 青年组冠军</span></li>
+        </ul>
+        <p class="lead"><span lang="en">Children from 8 learn basics, kumite and kata directly from me, not an assistant. Parents see better results, more confidence and stronger performances.</span><span lang="zh">8 岁以上的孩子由我亲自教授基本功、组手与型，而不是交给助教。家长看到的是更好的成绩、更强的自信和更出色的表现。</span></p>
       </div>
       <div class="act">
-        <a class="cta js-form" href="#register" id="cta-top"><svg aria-hidden="true"><use href="#i-cal"/></svg><span lang="en">Register interest</span><span lang="zh">登记报名意向</span></a>
+        <a class="cta js-form" href="#register" id="cta-top"><svg aria-hidden="true"><use href="#i-cal"/></svg><span lang="en">Book a free trial class</span><span lang="zh">预约免费体验课</span></a>
+        <p class="trialnote"><span lang="en">One free trial class per student · Foundational Karate Class</span><span lang="zh">每位学生限一次免费体验 · 空手道基础班</span></p>
         <div class="facts">
           <span><b>STORM Karate Club</b></span>
           <span lang="en">Jelutong &amp; George Town, Penang</span><span lang="zh">槟城日落洞 &amp; 乔治市</span>
@@ -238,45 +259,43 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
   </svg>
 </header>
 
-<section id="about" class="band wrap two about">
-  <div class="me">
-    <h2><span lang="en">Real karate-ka first.<br><span class="sw-blk">Medals follow.</span></span><span lang="zh">先成为真正的空手道家，<br><span class="sw-blk">奖牌自然会来。</span></span></h2>
-    <figure class="portrait"><img src="assets/gene.jpg" alt="Coach Gene in his STORM Karate Club team shirt" width="480" height="480" loading="lazy"><figcaption><span class="sw-org"><span lang="en">Coach Gene</span><span lang="zh">Gene 教练</span></span></figcaption></figure>
-  </div>
-  <div>
-    <p class="body"><span lang="en">I competed as a kata athlete up to the national backup team. Today I coach full-time, and I teach every group myself, on the mat. My students learn the core concepts behind each kata, so their performance holds up under pressure and their karate keeps growing after competition.</span><span lang="zh">我曾以型选手身份入选国家后备队。如今我全职执教，每一班都由我亲自在道场上指导。学生学习每个型背后的核心原理，因此在比赛压力下依然稳定，比赛之后，他们的空手道也继续成长。</span></p>
-    <dl class="lineage">
-      <div><span class="ic"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><dt><span lang="en">Styles taught</span><span lang="zh">教授流派</span></dt><dd><span lang="en">Shotokan as the foundation; Shito-ryu &amp; Ryuei-ryu kata at deeper levels</span><span lang="zh">以松涛馆流打基础；进阶学习糸东流与劉衛流型</span></dd></div>
-      <div><span class="ic"><svg aria-hidden="true"><use href="#i-belt"/></svg></span><dt><span lang="en">Rank</span><span lang="zh">段位</span></dt><dd><span lang="en">Black Belt, Nidan (2nd Dan)</span><span lang="zh">黑带二段</span></dd></div>
-      <div><span class="ic"><svg aria-hidden="true"><use href="#i-torii"/></svg></span><dt><span lang="en">Club</span><span lang="zh">道馆</span></dt><dd><span lang="en">STORM Karate Club (registered)</span><span lang="zh">STORM Karate Club（注册道馆）</span></dd></div>
-    </dl>
-  </div>
-</section>
-
 <section id="results" class="band res">
   <div class="wrap">
-    <h2><span lang="en">Results from the <span class="brushword">current squad</span></span><span lang="zh"><span class="brushword">现役队伍</span>成绩</span></h2>
+    <h2><span lang="en">What my students <span class="brushword">achieve</span></span><span lang="zh">我的学生<span class="brushword">成绩</span></span></h2>
     <div class="stats">
       <div class="stat"><span class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><div><div class="n">Top <i>5</i></div><p><span lang="en">National ranking for the high-performance squad, within about a year of training</span><span lang="zh">高水平队伍训练约一年，全国排名前五</span></p></div></div>
       <div class="stat"><span class="ic"><svg aria-hidden="true"><use href="#i-medal"/></svg></span><div><div class="n">U14 <i>3rd</i></div><p><span lang="en">National placing in the Under-14 division</span><span lang="zh">全国 14 岁以下组季军</span></p></div></div>
       <div class="stat"><span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><div><div class="n">WKF <i>2027</i></div><p><span lang="en">Team competing at the WKF Karate One Youth League, Manila, Feb 2027</span><span lang="zh">2027 年 2 月出征马尼拉 WKF Karate One 青年联赛</span></p></div></div>
     </div>
+    <p class="rec"><span lang="en">My own record: <b>21 medals, 10 gold</b>, from MAKAF to the WKF Junior Worlds.</span><span lang="zh">我本人的战绩：<b>21 枚奖牌，10 金</b>，从 MAKAF 到 WKF 世界青少年锦标赛。</span> <a href="#achievements"><span lang="en">See the full list</span><span lang="zh">查看完整记录</span></a></p>
+  </div>
+</section>
+
+<section id="parents" class="band wrap">
+  <h2><span lang="en">What parents <span class="brushword">see</span></span><span lang="zh">家长看到的<span class="brushword">改变</span></span></h2>
+  <div class="outs">
+    <div class="out"><span class="ic"><svg aria-hidden="true"><use href="#i-trophy"/></svg></span><h3><span lang="en">Better results</span><span lang="zh">更好的成绩</span></h3><p><span lang="en">Training is planned toward real competitions, so progress shows on the scoreboard, not just in class.</span><span lang="zh">训练以真实比赛为目标规划，进步体现在成绩上，而不只是在课堂里。</span></p></div>
+    <div class="out"><span class="ic"><svg aria-hidden="true"><use href="#i-medal"/></svg></span><h3><span lang="en">More confidence</span><span lang="zh">更强的自信</span></h3><p><span lang="en">Children learn to perform alone in front of judges and a crowd. That courage goes with them to school and beyond.</span><span lang="zh">孩子学会独自在裁判和观众面前演武，这份勇气会带进学校和生活。</span></p></div>
+    <div class="out"><span class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><h3><span lang="en">Better performances</span><span lang="zh">更出色的表现</span></h3><p><span lang="en">Every child gets my personal corrections, so their karate becomes sharper, stronger and more precise.</span><span lang="zh">每个孩子都得到我的亲自纠正，动作更利落、更有力、更精准。</span></p></div>
   </div>
 </section>
 
 <section id="classes" class="band wrap">
-  <h2><span lang="en">Two ways to <span class="brushword">start</span></span><span lang="zh">两个<span class="brushword">起点</span></span></h2>
+  <h2><span lang="en">Start with the <span class="brushword">Foundation</span> class</span><span lang="zh">从<span class="brushword">基础班</span>开始</span></h2>
   <div class="classes">
-    <article class="card">
+    <article class="card main">
+      <span class="badge"><span lang="en">Free trial class</span><span lang="zh">免费体验课</span></span>
       <div class="head"><div><div class="step"><span lang="en">Foundation</span><span lang="zh">基础</span></div><h3><span lang="en">Foundational Karate Class</span><span lang="zh">空手道基础班</span></h3></div></div>
       <div class="price ask"><span class="sw-sun"><span lang="en">Fees on enquiry</span><span lang="zh">学费请咨询</span></span></div>
       <ul>
         <li><span lang="en">Ages 8+, beginners welcome</span><span lang="zh">8 岁以上，欢迎初学者</span></li>
         <li><span lang="en">Fundamentals of sports karate: basics, kumite and kata</span><span lang="zh">竞技空手道基础：基本功、组手与型</span></li>
-        <li><span lang="en">Coached by Gene</span><span lang="zh">由 Gene 教练亲自指导</span></li>
+        <li><span lang="en">Coached by Gene personally, not an assistant</span><span lang="zh">由 Gene 教练亲自指导，不交给助教</span></li>
+        <li><span lang="en">First trial class free, one per student</span><span lang="zh">首堂体验课免费，每位学生限一次</span></li>
       </ul>
+      <a class="cta js-form" href="#register" id="cta-class"><svg aria-hidden="true"><use href="#i-cal"/></svg><span lang="en">Book a free trial class</span><span lang="zh">预约免费体验课</span></a>
     </article>
-    <article class="card">
+    <article class="card side">
       <div class="head"><div><h3><span lang="en">High Performance Prep-Class <small class="req">(by request only)</small></span><span lang="zh">高水平预备班 <small class="req">（仅限申请）</small></span></h3></div></div>
       <div class="price ask"><span class="sw-sun"><span lang="en">Fees on enquiry</span><span lang="zh">学费请咨询</span></span></div>
       <ul>
@@ -286,6 +305,21 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
       </ul>
       <p class="cnote"><span lang="en">For students and parents aiming to compete at national and international level.</span><span lang="zh">适合志在参加全国及国际赛事的学生与家长。</span></p>
     </article>
+  </div>
+</section>
+
+<section id="about" class="band wrap two about">
+  <div class="me">
+    <h2><span lang="en">Real karate-ka first.<br><span class="sw-blk">Medals follow.</span></span><span lang="zh">先成为真正的空手道家，<br><span class="sw-blk">奖牌自然会来。</span></span></h2>
+    <figure class="portrait"><img src="assets/gene.jpg" alt="Coach Gene in his STORM Karate Club team shirt" width="480" height="480" loading="lazy"><figcaption><span class="sw-org"><span lang="en">Coach Gene</span><span lang="zh">Gene 教练</span></span></figcaption></figure>
+  </div>
+  <div>
+    <p class="body"><span lang="en">I competed as a kata athlete for Penang and in Malaysia's national backup team, winning SUKMA gold, four MAKAF Junior titles and an Asian junior bronze. Today I coach full-time, and I teach every group myself, on the mat. My students learn the core concepts behind each kata, so their performance holds up under pressure and their karate keeps growing after competition.</span><span lang="zh">我曾以型选手身份代表槟城并入选国家后备队，获得 SUKMA 金牌、4 届 MAKAF 青年组冠军及亚洲青少年铜牌。如今我全职执教，每一班都由我亲自在道场上指导。学生学习每个型背后的核心原理，因此在比赛压力下依然稳定，比赛之后，他们的空手道也继续成长。</span></p>
+    <dl class="lineage">
+      <div><span class="ic"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span><dt><span lang="en">Styles taught</span><span lang="zh">教授流派</span></dt><dd><span lang="en">Shotokan as the foundation; Shito-ryu &amp; Ryuei-ryu kata at deeper levels</span><span lang="zh">以松涛馆流打基础；进阶学习糸东流与劉衛流型</span></dd></div>
+      <div><span class="ic"><svg aria-hidden="true"><use href="#i-belt"/></svg></span><dt><span lang="en">Rank</span><span lang="zh">段位</span></dt><dd><span lang="en">Black Belt, Nidan (2nd Dan)</span><span lang="zh">黑带二段</span></dd></div>
+      <div><span class="ic"><svg aria-hidden="true"><use href="#i-torii"/></svg></span><dt><span lang="en">Club</span><span lang="zh">道馆</span></dt><dd><span lang="en">STORM Karate Club (registered)</span><span lang="zh">STORM Karate Club（注册道馆）</span></dd></div>
+    </dl>
   </div>
 </section>
 
@@ -314,7 +348,7 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
     <h2><span lang="en">How to <span class="brushword">join</span></span><span lang="zh"><span class="brushword">如何</span>报名</span></h2>
     <ol class="steps">
       <li><div class="k">1</div><div><h3><span lang="en">Fill in the form</span><span lang="zh">填写表格</span></h3><p><span lang="en">Tell me the student's age, rank and competition experience.</span><span lang="zh">填写学生年龄、段级与比赛经验。</span></p></div></li>
-      <li><div class="k">2</div><div><h3><span lang="en">Come for a trial</span><span lang="zh">参加试训</span></h3><p><span lang="en">I'll contact you to arrange a session and see where the student is now.</span><span lang="zh">我会联系您安排试训，了解学生目前的程度。</span></p></div></li>
+      <li><div class="k">2</div><div><h3><span lang="en">Come for a free trial</span><span lang="zh">参加免费体验</span></h3><p><span lang="en">I'll contact you to arrange one free trial class and see where your child is now.</span><span lang="zh">我会联系您安排一次免费体验课，了解孩子目前的程度。</span></p></div></li>
       <li><div class="k">3</div><div><h3><span lang="en">Get your placement</span><span lang="zh">确认分班</span></h3><p><span lang="en">I recommend the right class and we confirm the start date.</span><span lang="zh">我会建议合适的班级，并确认开课日期。</span></p></div></li>
     </ol>
     <div class="act">
