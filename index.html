@@ -126,9 +126,14 @@ h1 .brushword{font-size:1.18em;display:inline-block;transform:rotate(-4deg);marg
 .cnote{margin-top:auto;padding:12px 14px;background:#fff4e8;border-left:4px solid var(--org);font-size:15px;font-weight:600}
 /* achievements */
 .ach{background:var(--mist)}
-.tally{display:grid;grid-template-columns:repeat(4,minmax(0,auto)) minmax(0,1fr);gap:4px 0;margin:28px 0 34px;background:var(--ink);color:#fff;border-radius:6px;overflow:hidden}
-.tally div{padding:16px 22px;display:flex;flex-direction:column;gap:2px;border-right:1px solid #333}
-.tally div:last-child{border-right:0}
+.ach-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin:28px 0 38px;align-items:stretch}
+.medals{margin:0;position:relative}
+.medals img{width:100%;height:auto;border:3px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--org)}
+.medals figcaption{margin-top:14px;font-size:14px;color:var(--grey)}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:stretch;gap:0;margin:0;background:var(--ink);color:#fff;border-radius:6px;overflow:hidden}
+.tally div{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-bottom:1px solid #333}
+.tally div:nth-child(odd){border-right:1px solid #333}
+.tally div:last-child{grid-column:1/-1;border-right:0;border-bottom:0}
 .tally b{font:800 clamp(30px,3.4vw,42px)/1 "Baloo 2",sans-serif;color:var(--org2);white-space:nowrap}
 .tally b.t-g{color:var(--sun)}
 .tally span{font-size:14px;color:#cfcfcf}
@@ -147,8 +152,8 @@ h1 .brushword{font-size:1.18em;display:inline-block;transform:rotate(-4deg);marg
 .ev span{font-size:14px;color:var(--grey)}
 .rs{font:800 15px "Baloo 2",sans-serif;white-space:nowrap}
 .rs-g{color:#a67600}.rs-s{color:#6b7078}.rs-b{color:#9a5420}.rs-p{color:var(--org)}.rs-c{color:var(--grey)}
-@media(max-width:860px){.levels{grid-template-columns:minmax(0,1fr)}.tally{grid-template-columns:repeat(4,minmax(0,1fr))}.tally div:last-child{grid-column:1/-1;border-top:1px solid #333}.tally div:nth-child(4){border-right:0}}
-@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}.tally div:nth-child(2){border-right:0}.tally div:nth-child(n+3){border-top:1px solid #333}}
+@media(max-width:860px){.levels{grid-template-columns:minmax(0,1fr)}.ach-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.medals img{box-shadow:5px 5px 0 var(--org)}}
 /* register */
 .reg{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .reg::before,.reg::after{content:"";position:absolute;height:26px;width:60%;background:var(--org);transform:rotate(-8deg);opacity:.9}
@@ -286,12 +291,15 @@ h1 .brushword{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .2s both}
 <section id="achievements" class="band ach">
   <div class="wrap">
     <h2><span lang="en">Coach Gene's <span class="brushword">achievements</span></span><span lang="zh">Gene 教练的<span class="brushword">比赛成绩</span></span></h2>
-    <div class="tally">
+    <div class="ach-top">
+      <figure class="medals"><img src="assets/medals.jpg" alt="Coach Gene's competition medals and certificates, including FESKOM, MAKAF, SUKMA, MASUM, AKF and WKF" width="1200" height="901" loading="lazy"><figcaption><span lang="en">My medals and certificates, 2009 to 2016</span><span lang="zh">我的奖牌与证书，2009 至 2016 年</span></figcaption></figure>
+      <div class="tally">
       <div><b>21</b><span lang="en">medals</span><span lang="zh">枚奖牌</span></div>
       <div><b class="t-g">10</b><span lang="en">gold</span><span lang="zh">金牌</span></div>
       <div><b>9</b><span lang="en">silver</span><span lang="zh">银牌</span></div>
       <div><b>2</b><span lang="en">bronze</span><span lang="zh">铜牌</span></div>
       <div><b>5th</b><span lang="en">WKF Junior Worlds 2011</span><span lang="zh">2011 WKF 世青赛</span></div>
+    </div>
     </div>
     <div class="levels">
       <div class="col"><div class="lvl"><h3><span lang="en">International</span><span lang="zh">国际赛</span></h3><ol class="al"><li class="ar"><span class="md md-b" aria-hidden="true">B</span><div class="ev"><b>17th ASEAN University Games, Palembang, Indonesia</b><span>Team Kata · 2014</span></div><span class="rs rs-b">Bronze</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Individual Kata · Dec 2013</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Individual Kata · Dec 2012</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>Malacca 750 Years International Championship</b><span>Mixed Team Kata · Dec 2012</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>Malacca 750 Years International Championship</b><span>Individual Kata · Dec 2012</span></div><span class="rs rs-s">Silver</span></li><li class="ar"><span class="md md-b" aria-hidden="true">B</span><div class="ev"><b>AKF Junior Championships, Hong Kong</b><span>Team Kata · Jul 2012</span></div><span class="rs rs-b">Bronze</span></li><li class="ar"><span class="md md-g" aria-hidden="true">G</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Team Kata · Dec 2011</span></div><span class="rs rs-g">Gold</span></li><li class="ar"><span class="md md-p" aria-hidden="true">5</span><div class="ev"><b>7th WKF Junior World Championships</b><span>Team Kata · Oct 2011</span></div><span class="rs rs-p">5th place</span></li><li class="ar"><span class="md md-s" aria-hidden="true">S</span><div class="ev"><b>FESKOM (Festival Kombat)</b><span>Team Kata · Dec 2010</span></div><span class="rs rs-s">Silver</span></li></ol></div><div class="lvl"><h3><span lang="en">International participation</span><span lang="zh">国际赛参赛</span></h3><ol class="al"><li class="ar"><span class="md md-c" aria-hidden="true">✓</span><div class="ev"><b>K1 WKF Premier League, Jakarta</b><span>Individual Kata · Jun 2013</span></div><span class="rs rs-c">Competed</span></li><li class="ar"><span class="md md-c" aria-hidden="true">✓</span><div class="ev"><b>K1 WKF Premier League, Jakarta</b><span>Individual Kata · Jun 2012</span></div><span class="rs rs-c">Competed</span></li></ol></div></div>
