@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a class · STORM Karate Club</title>
+<meta name="description" content="Book a 1-on-1 or small group karate class with Coach Gene, STORM Karate Club, Penang.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--ink2:#2a2a2a;--org:#ff6a00;--org2:#ff8a1a;--sun:#ffc21a;--paper:#fff;--mist:#f2f2f0;--grey:#5d5d5d;--line:#e4e4e1;--ok:#1f8a4c;--bad:#c62828}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.55 "Nunito Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-weight:800;line-height:1.1;margin:0}
+p{margin:0}
+html[data-lang=en] [lang=zh]{display:none}
+html[data-lang=zh] [lang=en]{display:none}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-bottom:3px solid var(--org)}
+nav .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto;font:800 19px/1 "Baloo 2","PingFang SC",sans-serif}
+.brand img{width:40px;height:40px;border-radius:50%;border:2px solid #fff}
+.lang{display:flex;border:2px solid var(--org);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#fff;padding:7px 13px;min-height:40px;font-weight:700;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--org);color:var(--ink)}
+
+header{background:var(--ink);color:#fff;padding:26px 16px 30px}
+header .in{max-width:720px;margin:0 auto}
+header h1{font-size:clamp(30px,7vw,44px)}
+header h1>span{color:#fff}
+header h1 span span{color:var(--org)}
+header p{color:#d6d6d6;margin-top:8px}
+
+main{max-width:720px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
+.step{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:18px;box-shadow:6px 6px 0 var(--org)}
+.step h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--org);color:var(--ink);display:inline-grid;place-items:center;font-size:17px;flex:none}
+.hint{color:var(--grey);font-size:15px}
+.hidden{display:none!important}
+
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.type{text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:14px;display:grid;gap:4px}
+.type b{font:800 19px/1.15 "Baloo 2","PingFang SC",sans-serif}
+.type small{color:var(--grey);font-size:14px;line-height:1.35}
+.type[aria-pressed=true]{border-color:var(--org);background:#fff6ef;box-shadow:inset 0 0 0 1px var(--org)}
+
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.day{flex:none;scroll-snap-align:start;width:64px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 0;display:grid;justify-items:center;line-height:1.15}
+.day .dw{font-size:13px;color:var(--grey)}
+.day .dn{font:800 22px/1.1 "Baloo 2",sans-serif}
+.day .dm{font-size:12px;color:var(--grey)}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day[aria-pressed=true] .dw,.day[aria-pressed=true] .dm{color:#ddd}
+
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+.time{border:2px solid var(--line);background:#fff;border-radius:6px;padding:9px 4px;font-weight:700;min-height:44px}
+.time[aria-pressed=true]{background:var(--org);border-color:var(--org);color:var(--ink)}
+.part{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+
+.groups{display:grid;gap:10px}
+.group{text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.group b{font:800 18px/1.2 "Baloo 2","PingFang SC",sans-serif}
+.group .meta{color:var(--grey);font-size:15px;grid-column:1}
+.seats{grid-row:1/3;grid-column:2;font-weight:800;font-size:14px;background:var(--sun);border-radius:4px;padding:4px 8px;white-space:nowrap}
+.group[aria-pressed=true]{border-color:var(--org);background:#fff6ef;box-shadow:inset 0 0 0 1px var(--org)}
+.group:disabled{opacity:.5;cursor:not-allowed}
+.group:disabled .seats{background:var(--line)}
+
+.summary{background:var(--mist);border-left:4px solid var(--org);padding:10px 12px;border-radius:4px;margin-bottom:14px;font-weight:700}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,textarea{font:inherit;font-weight:400;padding:11px 12px;border:2px solid var(--line);border-radius:6px;width:100%;background:#fff}
+input:focus,textarea:focus{border-color:var(--org);outline:none}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--ink2)}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--org)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.go{border:0;background:var(--org);color:var(--ink);font:800 20px/1 "Baloo 2","PingFang SC",sans-serif;padding:16px;border-radius:8px;min-height:56px}
+.go:disabled{opacity:.6;cursor:wait}
+.err{color:var(--bad);font-weight:700;font-size:15px}
+.empty{color:var(--grey);padding:14px 0}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--org);border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.done{text-align:center;display:grid;gap:12px;justify-items:center}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:36px}
+.done .again{background:transparent;border:2px solid var(--ink);border-radius:8px;padding:10px 18px;font-weight:700}
+footer{text-align:center;color:var(--grey);font-size:14px;padding:0 16px 30px}
+footer a{color:var(--ink)}
+@media (max-width:420px){.types{grid-template-columns:1fr}.row2{grid-template-columns:1fr 90px}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="">STORM Karate</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+  </div>
+</div></nav>
+
+<header><div class="in">
+  <h1><span lang="en">Book a <span>class</span></span><span lang="zh">预约<span>课程</span></span></h1>
+  <p lang="en">Pick a class and a time. Coach Gene will confirm by WhatsApp.</p>
+  <p lang="zh">选择课程和时间，Gene 教练会通过 WhatsApp 确认。</p>
+</div></header>
+
+<main>
+  <section class="step" id="closed" hidden>
+    <h2 lang="en">Booking opens soon</h2><h2 lang="zh">预约即将开放</h2>
+    <p lang="en">Please WhatsApp Coach Gene to book for now.</p>
+    <p lang="zh">目前请直接 WhatsApp Gene 教练预约。</p>
+  </section>
+
+  <section class="step" id="s1">
+    <h2><span class="num">1</span><span lang="en">Choose a class</span><span lang="zh">选择课程</span></h2>
+    <div class="types">
+      <button type="button" class="type" data-type="one_on_one" aria-pressed="false">
+        <b lang="en">1-on-1</b><b lang="zh">一对一</b>
+        <small lang="en">Private class. You pick the start time; Coach Gene confirms the length (1.5 or 2 hours) and venue.</small>
+        <small lang="zh">私人课。您选开始时间，教练确认课时（1.5 或 2 小时）和地点。</small>
+      </button>
+      <button type="button" class="type" data-type="small_group" aria-pressed="false">
+        <b lang="en">Small group</b><b lang="zh">小组课</b>
+        <small lang="en">Up to 4 students. Join a session Coach Gene has opened.</small>
+        <small lang="zh">最多 4 位学生。加入教练已开放的课程。</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="step hidden" id="s2one">
+    <h2><span class="num">2</span><span lang="en">Pick a day and start time</span><span lang="zh">选择日期和开始时间</span></h2>
+    <div class="days" id="days" role="group" aria-label="Day"></div>
+    <div id="timesBox"></div>
+  </section>
+
+  <section class="step hidden" id="s2grp">
+    <h2><span class="num">2</span><span lang="en">Pick a session</span><span lang="zh">选择课程时段</span></h2>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section class="step hidden" id="s3">
+    <h2><span class="num">3</span><span lang="en">Your details</span><span lang="zh">您的资料</span></h2>
+    <div class="summary" id="summary"></div>
+    <form id="form" novalidate>
+      <label><span lang="en">Parent's name</span><span lang="zh">家长姓名</span>
+        <input name="parent_name" autocomplete="name" required maxlength="80"></label>
+      <label><span lang="en">WhatsApp number</span><span lang="zh">WhatsApp 号码</span>
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required maxlength="20"></label>
+      <div class="row2">
+        <label><span lang="en">Child's name</span><span lang="zh">孩子姓名</span>
+          <input name="child_name" required maxlength="80"></label>
+        <label><span lang="en">Age</span><span lang="zh">年龄</span>
+          <input name="child_age" type="number" inputmode="numeric" min="3" max="99" required></label>
+      </div>
+      <label><span lang="en">Anything Coach Gene should know? (optional)</span><span lang="zh">需要教练知道的事项（可选）</span>
+        <textarea name="note" maxlength="500"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" name="consent">
+        <span lang="en">I agree that STORM Karate Club stores these details to arrange classes and contact me by WhatsApp, under Malaysia's Personal Data Protection Act. They are never shared or sold.</span>
+        <span lang="zh">我同意 STORM Karate Club 根据马来西亚《个人资料保护法》保存以上资料，用于安排课程并通过 WhatsApp 联系我。资料不会分享或出售。</span>
+      </label>
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="go" id="go" type="submit"><span lang="en">Send request</span><span lang="zh">发送预约</span></button>
+    </form>
+  </section>
+
+  <section class="step hidden" id="s4">
+    <div class="done">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2 lang="en">Request sent</h2><h2 lang="zh">预约已发送</h2>
+      <p lang="en">Coach Gene will confirm by WhatsApp. Your class is booked once he confirms.</p>
+      <p lang="zh">Gene 教练会通过 WhatsApp 确认。教练确认后，预约才算成功。</p>
+      <p class="hint" lang="en">To change or cancel, WhatsApp Coach Gene.</p>
+      <p class="hint" lang="zh">如需更改或取消，请 WhatsApp Gene 教练。</p>
+      <button type="button" class="again" id="again"><span lang="en">Book another child</span><span lang="zh">为另一个孩子预约</span></button>
+    </div>
+  </section>
+</main>
+<footer><a href="../" lang="en">← Back to Coach Gene's page</a><a href="../" lang="zh">← 返回 Gene 教练主页</a></footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = (window.STORM_API_URL || '').trim();
+  var $ = function (s) { return document.querySelector(s); };
+  var lang = 'en';
+  var state = { type: null, date: null, start: null, session: null, cfg: null, groups: [] };
+
+  var T = {
+    en: {
+      dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      loading: 'Checking Coach Gene\'s calendar…', noTimes: 'No free start times on this day. Please try another day.',
+      noGroups: 'No small group sessions are open right now. Try a 1-on-1, or WhatsApp Coach Gene.',
+      morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening',
+      seats: function (n) { return n === 0 ? 'Full' : n + (n === 1 ? ' seat left' : ' seats left'); },
+      oneSum: function (d, t) { return '1-on-1 · ' + d + ' · starts ' + t + ' (1.5–2 hours)'; },
+      grpSum: function (g) { return 'Small group · ' + g; },
+      sending: 'Sending…', net: 'Could not reach the booking system. Check your internet and try again.',
+      errors: {
+        missing_name: 'Please fill in the parent\'s and child\'s names.', bad_phone: 'Please enter a valid WhatsApp number, e.g. 012-345 6789.',
+        bad_age: 'Please enter the child\'s age.', no_consent: 'Please tick the box to agree.',
+        slot_taken: 'Sorry, that time was just taken. Please pick another time.', session_full: 'Sorry, that session just filled up. Please pick another.',
+        already_booked: 'This child already has a seat in that session.', no_session: 'That session is no longer available.',
+        too_many_pending: 'You already have several requests waiting. Please wait for Coach Gene to confirm them.',
+        _: 'Something went wrong. Please try again, or WhatsApp Coach Gene.'
+      }
+    },
+    zh: {
+      dow: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+      mon: null,
+      loading: '正在查看 Gene 教练的时间表…', noTimes: '这一天没有空档，请选择其他日期。',
+      noGroups: '目前没有开放的小组课。可以选择一对一，或直接 WhatsApp Gene 教练。',
+      morning: '上午', afternoon: '下午', evening: '晚上',
+      seats: function (n) { return n === 0 ? '已满' : '剩 ' + n + ' 个位子'; },
+      oneSum: function (d, t) { return '一对一 · ' + d + ' · ' + t + ' 开始（1.5–2 小时）'; },
+      grpSum: function (g) { return '小组课 · ' + g; },
+      sending: '发送中…', net: '无法连接预约系统，请检查网络后再试。',
+      errors: {
+        missing_name: '请填写家长和孩子的姓名。', bad_phone: '请输入正确的 WhatsApp 号码，例如 012-345 6789。',
+        bad_age: '请填写孩子的年龄。', no_consent: '请勾选同意。',
+        slot_taken: '抱歉，这个时间刚被预约了，请选择其他时间。', session_full: '抱歉，这个时段刚满了，请选择其他时段。',
+        already_booked: '这个孩子已经在这个时段里。', no_session: '这个时段已不可预约。',
+        too_many_pending: '您已有多个预约在等待确认，请等教练确认后再预约。',
+        _: '出了点问题，请再试一次，或直接 WhatsApp Gene 教练。'
+      }
+    }
+  };
+
+  /* ---------- language ---------- */
+  function setLang(l) {
+    lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'en';
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setLang === l)); });
+    try { localStorage.setItem('storm_lang', l); } catch (e) {}
+    rerender();
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.setLang); }); });
+
+  /* ---------- date/time helpers (all in Malaysia time, as strings) ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function parts(d) { var p = d.split('-').map(Number); return { y: p[0], m: p[1], d: p[2], dow: new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay() }; }
+  function addDays(d, n) { var x = parts(d), z = new Date(Date.UTC(x.y, x.m - 1, x.d + n)); return z.getUTCFullYear() + '-' + pad(z.getUTCMonth() + 1) + '-' + pad(z.getUTCDate()); }
+  function fmtDate(d) {
+    var x = parts(d), t = T[lang];
+    return lang === 'zh' ? x.m + '月' + x.d + '日 ' + t.dow[x.dow] : t.dow[x.dow] + ' ' + x.d + ' ' + t.mon[x.m - 1];
+  }
+  function fmtTime(hm) {
+    var p = hm.split(':').map(Number), h = p[0], m = p[1], h12 = (h + 11) % 12 + 1;
+    if (lang === 'zh') return (h < 12 ? '上午' : h < 18 ? '下午' : '晚上') + h12 + ':' + pad(m);
+    return h12 + ':' + pad(m) + (h < 12 ? ' am' : ' pm');
+  }
+
+  /* ---------- API ---------- */
+  function api(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
+      .then(function (r) { return r.json(); });
+  }
+
+  /* ---------- step 1 ---------- */
+  document.querySelectorAll('.type').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.type = b.dataset.type; state.start = null; state.session = null;
+      document.querySelectorAll('.type').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('#s3').classList.add('hidden');
+      if (state.type === 'one_on_one') { $('#s2grp').classList.add('hidden'); $('#s2one').classList.remove('hidden'); renderDays(); if (!state.date) pickDay(firstDay()); else loadTimes(); }
+      else { $('#s2one').classList.add('hidden'); $('#s2grp').classList.remove('hidden'); loadGroups(); }
+      setTimeout(function () { (state.type === 'one_on_one' ? $('#s2one') : $('#s2grp')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    });
+  });
+
+  /* ---------- 1-on-1: days + times ---------- */
+  function firstDay() { return state.cfg.minNoticeHours >= 12 ? addDays(state.cfg.today, 1) : state.cfg.today; }
+  function renderDays() {
+    var box = $('#days'), html = '', t = T[lang];
+    for (var i = 0; i <= state.cfg.daysAhead; i++) {
+      var d = addDays(state.cfg.today, i), x = parts(d);
+      html += '<button type="button" class="day" data-day="' + d + '" aria-pressed="' + (d === state.date) + '">' +
+        '<span class="dw">' + t.dow[x.dow] + '</span><span class="dn">' + x.d + '</span><span class="dm">' +
+        (lang === 'zh' ? x.m + '月' : T.en.mon[x.m - 1]) + '</span></button>';
+    }
+    box.innerHTML = html;
+    box.querySelectorAll('.day').forEach(function (b) { b.addEventListener('click', function () { pickDay(b.dataset.day); }); });
+  }
+  function pickDay(d) {
+    state.date = d; state.start = null;
+    $('#s3').classList.add('hidden');
+    document.querySelectorAll('.day').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.day === d)); });
+    loadTimes();
+  }
+  var timesReq = 0, lastTimes = null;
+  function loadTimes() {
+    var my = ++timesReq;
+    $('#timesBox').innerHTML = '<p class="empty"><span class="spin"></span>' + T[lang].loading + '</p>';
+    api({ action: 'slots', date: state.date }).then(function (r) {
+      if (my !== timesReq) return;
+      lastTimes = r.ok ? r.slots : [];
+      renderTimes();
+    }).catch(function () { if (my === timesReq) $('#timesBox').innerHTML = '<p class="err">' + T[lang].net + '</p>'; });
+  }
+  function renderTimes() {
+    var t = T[lang], box = $('#timesBox');
+    if (!lastTimes || !lastTimes.length) {
+      box.innerHTML = '<p class="empty">' + t.noTimes + '</p>';
+      return;
+    }
+    var html = '<div class="times" role="group">', part = '';
+    lastTimes.forEach(function (s) {
+      var h = +s.slice(0, 2), p = h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
+      if (p !== part) { part = p; html += '<div class="part">' + t[p] + '</div>'; }
+      html += '<button type="button" class="time" data-t="' + s + '" aria-pressed="' + (s === state.start) + '">' + fmtTime(s) + '</button>';
+    });
+    box.innerHTML = html + '</div>';
+    box.querySelectorAll('.time').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.start = b.dataset.t;
+        box.querySelectorAll('.time').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        showForm();
+      });
+    });
+  }
+
+  /* ---------- small group ---------- */
+  function loadGroups() {
+    $('#groups').innerHTML = '<p class="empty"><span class="spin"></span>' + T[lang].loading + '</p>';
+    api({ action: 'groups' }).then(function (r) { state.groups = r.ok ? r.groups : []; renderGroups(); })
+      .catch(function () { $('#groups').innerHTML = '<p class="err">' + T[lang].net + '</p>'; });
+  }
+  function groupLabel(g) { return fmtDate(g.date) + ' · ' + fmtTime(g.start) + '–' + fmtTime(g.end); }
+  function renderGroups() {
+    var t = T[lang], box = $('#groups');
+    if (!state.groups.length) { box.innerHTML = '<p class="empty">' + t.noGroups + '</p>'; return; }
+    box.innerHTML = state.groups.map(function (g) {
+      return '<button type="button" class="group" data-s="' + g.session_id + '" aria-pressed="' + (state.session && state.session.session_id === g.session_id) + '"' + (g.seats_left ? '' : ' disabled') + '>' +
+        '<b>' + esc(groupLabel(g)) + '</b><span class="meta">' + esc([g.title, g.venue].filter(Boolean).join(' · ')) + '</span>' +
+        '<span class="seats">' + t.seats(g.seats_left) + '</span></button>';
+    }).join('');
+    box.querySelectorAll('.group').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.session = state.groups.filter(function (g) { return g.session_id === b.dataset.s; })[0];
+        box.querySelectorAll('.group').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        showForm();
+      });
+    });
+  }
+
+  /* ---------- form ---------- */
+  function summaryText() {
+    var t = T[lang];
+    if (state.type === 'one_on_one' && state.start) return t.oneSum(fmtDate(state.date), fmtTime(state.start));
+    if (state.type === 'small_group' && state.session) return t.grpSum(groupLabel(state.session) + (state.session.venue ? ' · ' + state.session.venue : ''));
+    return '';
+  }
+  function showForm() {
+    $('#summary').textContent = summaryText();
+    $('#formErr').textContent = '';
+    var s3 = $('#s3'), wasHidden = s3.classList.contains('hidden');
+    s3.classList.remove('hidden');
+    if (wasHidden) setTimeout(function () { s3.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+  }
+  $('#form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, t = T[lang], err = $('#formErr');
+    err.textContent = '';
+    var body = {
+      action: 'request', type: state.type, lang: lang,
+      parent_name: f.parent_name.value.trim(), phone: f.phone.value.trim(), child_name: f.child_name.value.trim(),
+      child_age: f.child_age.value, note: f.note.value.trim(), consent: f.consent.checked, website: f.website.value
+    };
+    if (!body.parent_name || !body.child_name) return (err.textContent = t.errors.missing_name);
+    if (body.phone.replace(/\D/g, '').length < 9) return (err.textContent = t.errors.bad_phone);
+    if (!(+body.child_age >= 3 && +body.child_age <= 99)) return (err.textContent = t.errors.bad_age);
+    if (!body.consent) return (err.textContent = t.errors.no_consent);
+    if (state.type === 'one_on_one') { body.date = state.date; body.start = state.start; } else { body.session_id = state.session.session_id; }
+    var btn = $('#go'); btn.disabled = true; var old = btn.innerHTML; btn.textContent = t.sending;
+    api(body).then(function (r) {
+      btn.disabled = false; btn.innerHTML = old;
+      if (r.ok) {
+        try { localStorage.setItem('storm_parent', JSON.stringify({ parent_name: body.parent_name, phone: body.phone })); } catch (x) {}
+        ['#s1', '#s2one', '#s2grp', '#s3'].forEach(function (s) { $(s).classList.add('hidden'); });
+        $('#s4').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      err.textContent = t.errors[r.error] || t.errors._;
+      if (r.error === 'slot_taken') { state.start = null; loadTimes(); }
+      if (r.error === 'session_full' || r.error === 'no_session') { state.session = null; loadGroups(); }
+    }).catch(function () { btn.disabled = false; btn.innerHTML = old; err.textContent = t.net; });
+  });
+  $('#again').addEventListener('click', function () {
+    var f = $('#form');
+    f.child_name.value = ''; f.child_age.value = ''; f.note.value = '';
+    state.start = null; state.session = null; state.type = null;
+    document.querySelectorAll('.type').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    $('#s4').classList.add('hidden'); $('#s1').classList.remove('hidden');
+    $('#s2one').classList.add('hidden'); $('#s2grp').classList.add('hidden'); $('#s3').classList.add('hidden');
+  });
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function rerender() {
+    if (!state.cfg) return;
+    if (state.type === 'one_on_one') { renderDays(); if (lastTimes) renderTimes(); }
+    if (state.type === 'small_group') renderGroups();
+    if (!$('#s3').classList.contains('hidden')) $('#summary').textContent = summaryText();
+  }
+
+  /* ---------- start ---------- */
+  var saved = null;
+  try { saved = localStorage.getItem('storm_lang'); } catch (e) {}
+  var q = new URLSearchParams(location.search).get('lang');
+  setLang(q === 'zh' || q === 'en' ? q : saved || ((navigator.language || '').indexOf('zh') === 0 ? 'zh' : 'en'));
+  try {
+    var p = JSON.parse(localStorage.getItem('storm_parent') || 'null');
+    if (p) { $('#form').parent_name.value = p.parent_name || ''; $('#form').phone.value = p.phone || ''; }
+  } catch (e) {}
+  var pre = new URLSearchParams(location.search).get('type');
+
+  if (!API) { $('#closed').hidden = false; $('#s1').classList.add('hidden'); return; }
+  document.querySelectorAll('.type').forEach(function (b) { b.disabled = true; });
+  api({ action: 'config' }).then(function (r) {
+    if (!r.ok) throw new Error(r.error);
+    state.cfg = r;
+    document.querySelectorAll('.type').forEach(function (b) { b.disabled = false; });
+    if (pre === 'one_on_one' || pre === 'small_group') document.querySelector('.type[data-type="' + pre + '"]').click();
+  }).catch(function () { $('#closed').hidden = false; $('#s1').classList.add('hidden'); });
+})();
+</script>
+</body>
+</html>
