@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Coach admin · STORM bookings</title>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--ink2:#2a2a2a;--org:#ff6a00;--sun:#ffc21a;--mist:#f2f2f0;--grey:#5d5d5d;--line:#e4e4e1;--ok:#1f8a4c;--wa:#25d366;--bad:#c62828;--warn:#fff4d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.15;margin:0}
+p{margin:0}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hidden{display:none!important}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-bottom:3px solid var(--org)}
+nav .in{max-width:760px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+nav h1{font-size:19px;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav img{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
+nav button{background:transparent;color:#ddd;border:1px solid #555;border-radius:6px;padding:6px 10px;font-size:14px}
+.tabs{max-width:760px;margin:0 auto;display:flex;gap:4px;padding:0 10px;overflow-x:auto}
+.tabs button{background:transparent;border:0;color:#ccc;padding:10px 12px;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--org)}
+.badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:999px;background:var(--org);color:var(--ink);font-size:13px;margin-left:4px;text-align:center}
+main{max-width:760px;margin:0 auto;padding:14px 14px 80px;display:grid;gap:12px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:14px;display:grid;gap:10px}
+.card.done{border-color:var(--ok)}
+.top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.top h3{font-size:19px;margin-right:auto}
+.tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;border-radius:4px;background:var(--ink);color:#fff}
+.tag.one_on_one{background:var(--org);color:var(--ink)}
+.tag.small_group{background:var(--sun);color:var(--ink)}
+.tag.school{background:#3949ab}.tag.public{background:#00796b}.tag.help_out{background:#6d4c41}
+.meta{color:var(--grey);font-size:15px}
+.meta a{color:var(--ink);font-weight:700}
+.note{background:var(--mist);border-radius:6px;padding:8px 10px;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+input,select,textarea{padding:10px;border:2px solid var(--line);border-radius:6px;background:#fff;width:100%;font-weight:400}
+input:focus,select:focus,textarea:focus{border-color:var(--org);outline:none}
+.seg{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:10px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b{border:2px solid var(--ink);background:#fff;border-radius:6px;padding:10px 14px;font-weight:800;min-height:44px}
+.b.pri{background:var(--org);border-color:var(--org);color:var(--ink)}
+.b.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.b.danger{color:var(--bad);border-color:var(--bad)}
+.b.sm{padding:5px 10px;min-height:34px;font-size:14px}
+.b:disabled{opacity:.5;cursor:wait}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#073b1d;text-decoration:none;font-weight:800;border-radius:6px;padding:12px;min-height:48px}
+.warn{background:var(--warn);border:2px solid var(--sun);border-radius:6px;padding:10px;display:grid;gap:6px;font-size:15px}
+.warn b{color:var(--bad)}
+.err{color:var(--bad);font-weight:700;font-size:15px}
+.empty{color:var(--grey);text-align:center;padding:30px 10px}
+.dayh{font:800 17px "Baloo 2",sans-serif;margin-top:6px;color:var(--ink2)}
+.roster{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.roster li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px;font-size:15px}
+.login{max-width:420px;margin:40px auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;z-index:9}
+.venue{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.venue.off{opacity:.5}
+@media (max-width:480px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="in"><h1><img src="../assets/logo.png" alt="">STORM Admin</h1>
+    <button type="button" id="refresh" class="hidden">↻ Refresh</button>
+    <button type="button" id="logout" class="hidden">Log out</button></div>
+  <div class="tabs hidden" id="tabs" role="tablist">
+    <button role="tab" data-tab="req" aria-selected="true">Requests<span class="badge" id="nreq">0</span></button>
+    <button role="tab" data-tab="sch" aria-selected="false">Schedule</button>
+    <button role="tab" data-tab="new" aria-selected="false">+ New session</button>
+    <button role="tab" data-tab="ven" aria-selected="false">Venues</button>
+  </div>
+</nav>
+
+<main>
+  <section id="login" class="card login hidden">
+    <h2>Coach login</h2>
+    <p class="meta">Enter the admin key from your Apps Script setup. This phone will remember it.</p>
+    <form id="loginForm" class="card" style="border:0;padding:0">
+      <label>Admin key<input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <p class="err" id="loginErr"></p>
+      <button class="b pri" type="submit">Log in</button>
+    </form>
+  </section>
+  <section id="noapi" class="card hidden"><h2>Not connected yet</h2><p class="meta">Add your Apps Script web app URL to <code>book/config.js</code>.</p></section>
+
+  <section id="tab-req" class="hidden"></section>
+  <section id="tab-sch" class="hidden"></section>
+  <section id="tab-new" class="hidden"></section>
+  <section id="tab-ven" class="hidden"></section>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = (window.STORM_API_URL || '').trim();
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var KEY = null, data = null, tab = 'req';
+  var TYPE = { one_on_one: '1-on-1', small_group: 'Small group', school: 'School', public: 'Public', help_out: 'Help-out' };
+  var ERR = {
+    not_authorised: 'Wrong admin key.', bad_duration: 'Pick 1.5h or 2h.', missing_venue: 'Pick or type a venue.',
+    past_day_end: 'That would end after 10 PM.', outside_hours: 'Sessions must be between 8 AM and 10 PM.',
+    missing_school: 'Type the school name.', not_pending: 'Already handled — refreshing.', bad_date: 'Pick a date.',
+    bad_time: 'Pick a start time.', calendar_not_found: 'Calendar not found — check CALENDAR_ID in the Settings tab.',
+    run_setup_first: 'Run setup() in Apps Script first.', not_found: 'Not found — refreshing.'
+  };
+
+  function store(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  function api(body) {
+    body.key = KEY;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, error: 'network' }; });
+  }
+  function errText(r) { return ERR[r.error] || (r.error === 'network' ? 'No connection. Try again.' : 'Error: ' + (r.error || '?') + (r.detail ? ' (' + r.detail + ')' : '')); }
+
+  /* ---------- formatting ---------- */
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fDate(d) { if (!d) return ''; var p = d.split('-').map(Number), w = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); return DOW[w] + ' ' + p[2] + ' ' + MON[p[1] - 1]; }
+  function fTime(t) { if (!t) return ''; var p = t.split(':').map(Number); return ((p[0] + 11) % 12 + 1) + ':' + pad(p[1]) + (p[0] < 12 ? 'am' : 'pm'); }
+  function addMin(t, m) { var p = t.split(':').map(Number), x = p[0] * 60 + p[1] + m; return pad(Math.floor(x / 60)) + ':' + pad(x % 60); }
+  function waBtn(url, label) { return '<a class="wa" href="' + esc(url) + '" target="_blank" rel="noopener">💬 ' + esc(label || 'Send WhatsApp') + '</a>'; }
+
+  function venueOptions(selected) {
+    var act = data.venues.filter(function (v) { return v.active; });
+    return '<option value="">— choose venue —</option>' + act.map(function (v) {
+      return '<option value="' + esc(v.venue_id) + '"' + (v.venue_id === selected ? ' selected' : '') + '>' + esc(v.name) + '</option>';
+    }).join('') + '<option value="__new">+ New venue…</option>';
+  }
+  function venueFields(prefix) {
+    return '<label>Venue<select name="venue_id" data-venue>' + venueOptions(load('storm_last_venue')) + '</select></label>' +
+      '<div class="grid2 hidden" data-newvenue><label>New venue name<input name="new_venue_name" maxlength="100" placeholder="e.g. Jelutong Hall"></label>' +
+      '<label>Address / area (optional)<input name="new_venue_address" maxlength="200"></label></div>';
+  }
+  function wireVenue(root) {
+    var sel = $('[data-venue]', root), nv = $('[data-newvenue]', root);
+    sel.addEventListener('change', function () { nv.classList.toggle('hidden', sel.value !== '__new'); });
+    nv.classList.toggle('hidden', sel.value !== '__new');
+  }
+  function venuePayload(root, body) {
+    var sel = $('[data-venue]', root);
+    if (sel.value === '__new') { body.new_venue_name = $('[name=new_venue_name]', root).value; body.new_venue_address = $('[name=new_venue_address]', root).value; }
+    else body.venue_id = sel.value;
+    return body;
+  }
+  function seg(name, opts, val) {
+    return '<div class="seg" data-seg="' + name + '">' + opts.map(function (o) {
+      return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(val)) + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  function wireSeg(root) {
+    $$('[data-seg]', root).forEach(function (s) {
+      $$('button', s).forEach(function (b) { b.addEventListener('click', function () { $$('button', s).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); });
+    });
+  }
+  function segVal(root, name) { var b = $('[data-seg="' + name + '"] [aria-pressed=true]', root); return b ? b.dataset.v : ''; }
+  function warnBox(ws, again) {
+    return '<div class="warn"><b>Check before saving:</b>' + ws.map(function (w) { return '<div>' + (w.kind === 'clash' ? '⛔ ' : '🚗 ') + esc(w.text) + '</div>'; }).join('') +
+      '<div class="btns"><button type="button" class="b sm pri" data-force>' + esc(again) + '</button><button type="button" class="b sm" data-unforce>Change it</button></div></div>';
+  }
+
+  /* ---------- load & tabs ---------- */
+  // mode: undefined = show loading + render, 'quiet' = render without loading, 'data' = update data + badge only
+  // ('data' keeps WhatsApp buttons on screen until Coach taps them)
+  function refresh(mode) {
+    var quiet = !!mode;
+    if (!quiet) $('#tab-' + tab).innerHTML = '<p class="empty">Loading…</p>';
+    return api({ action: 'adminInit' }).then(function (r) {
+      if (!r.ok) {
+        if (r.error === 'not_authorised') { logout(); $('#loginErr').textContent = ERR.not_authorised; return; }
+        $('#tab-' + tab).innerHTML = '<p class="err">' + esc(errText(r)) + '</p>'; return;
+      }
+      data = r;
+      if (mode === 'data') $('#nreq').textContent = data.pending.length; else render();
+    });
+  }
+  function render() {
+    $('#nreq').textContent = data.pending.length;
+    $$('main > section[id^=tab-]').forEach(function (s) { s.classList.toggle('hidden', s.id !== 'tab-' + tab); });
+    $$('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); });
+    ({ req: renderReq, sch: renderSch, new: renderNew, ven: renderVen })[tab]();
+  }
+  $$('#tabs button').forEach(function (b) { b.addEventListener('click', function () { tab = b.dataset.tab; render(); }); });
+  $('#refresh').addEventListener('click', function () { refresh(); });
+
+  /* ---------- Requests ---------- */
+  function renderReq() {
+    var box = $('#tab-req');
+    if (!data.pending.length) { box.innerHTML = '<p class="empty">No requests waiting. ✓</p>'; return; }
+    box.innerHTML = data.pending.map(function (p) {
+      var isOne = p.type === 'one_on_one';
+      var when = fDate(p.date) + ', ' + fTime(p.start) + (p.session ? '–' + fTime(p.session.end) : '');
+      return '<div class="card" data-b="' + esc(p.booking_id) + '">' +
+        '<div class="top"><h3>' + esc(p.child) + (p.age ? ' <span class="meta">(' + esc(p.age) + ')</span>' : '') + '</h3><span class="tag ' + p.type + '">' + TYPE[p.type] + '</span></div>' +
+        '<div class="meta"><b>' + esc(when) + '</b>' + (p.session ? ' · ' + esc([p.session.title, p.session.venue].filter(Boolean).join(' · ')) : '') + (p.past ? ' · <b style="color:var(--bad)">date has passed</b>' : '') + '</div>' +
+        '<div class="meta">' + esc(p.parent) + ' · <a href="tel:+' + esc(p.phone) + '">+' + esc(p.phone) + '</a> · ' + (p.lang === 'zh' ? '中文' : 'EN') + '</div>' +
+        (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '') +
+        (isOne ? '<div class="grid2"><label>Length' + seg('dur', [[90, '1.5 h'], [120, '2 h']], 120) + '</label><div data-vbox>' + venueFields() + '</div></div>' : '') +
+        '<div data-out></div>' +
+        '<div class="btns" data-acts><button type="button" class="b okb" data-approve>Approve</button><button type="button" class="b danger" data-decline>Decline</button></div>' +
+        '</div>';
+    }).join('');
+    $$('.card[data-b]', box).forEach(function (card) {
+      var id = card.dataset.b, p = data.pending.filter(function (x) { return x.booking_id === id; })[0];
+      wireSeg(card);
+      if ($('[data-venue]', card)) wireVenue(card);
+      var out = $('[data-out]', card), acts = $('[data-acts]', card);
+      function approve(force) {
+        var body = { action: 'approve', booking_id: id, force: !!force };
+        if (p.type === 'one_on_one') {
+          body.duration_min = +segVal(card, 'dur');
+          venuePayload(card, body);
+          if (!body.venue_id && !body.new_venue_name) { out.innerHTML = '<p class="err">' + ERR.missing_venue + '</p>'; return; }
+        }
+        busy(acts, true);
+        api(body).then(function (r) {
+          busy(acts, false);
+          if (!r.ok) { out.innerHTML = '<p class="err">' + esc(errText(r)) + '</p>'; if (r.error === 'not_pending') refresh('quiet'); return; }
+          if (r.needsConfirm) {
+            if (r.venue_id && $('[data-venue]', card)) { refreshVenuesThen(function () { $('[data-venue]', card).innerHTML = venueOptions(r.venue_id); $('[data-newvenue]', card).classList.add('hidden'); }); }
+            out.innerHTML = warnBox(r.warnings, 'Approve anyway');
+            $('[data-force]', out).addEventListener('click', function () { if (r.venue_id && $('[data-venue]', card)) $('[data-venue]', card).value = r.venue_id; approve(true); });
+            $('[data-unforce]', out).addEventListener('click', function () { out.innerHTML = ''; });
+            return;
+          }
+          if (body.venue_id) store('storm_last_venue', body.venue_id);
+          finish(card, '✓ Approved and added to your Google Calendar. Now tell the parent:', r.whatsapp);
+        });
+      }
+      $('[data-approve]', card).addEventListener('click', function () { approve(false); });
+      $('[data-decline]', card).addEventListener('click', function () {
+        if (!confirm('Decline ' + p.child + "'s request?")) return;
+        busy(acts, true);
+        api({ action: 'decline', booking_id: id }).then(function (r) {
+          busy(acts, false);
+          if (!r.ok) { out.innerHTML = '<p class="err">' + esc(errText(r)) + '</p>'; return; }
+          finish(card, 'Declined. Let the parent know (message suggests another time):', r.whatsapp);
+        });
+      });
+    });
+  }
+  function finish(card, text, wa) {
+    card.classList.add('done');
+    $$('.grid2, [data-acts]', card).forEach(function (e) { e.remove(); });
+    $('[data-out]', card).innerHTML = '<p style="font-weight:700">' + esc(text) + '</p>' + waBtn(wa);
+    refresh('data');
+  }
+  function busy(el, on) { $$('button', el).forEach(function (b) { b.disabled = on; }); }
+  function refreshVenuesThen(fn) { api({ action: 'adminInit' }).then(function (r) { if (r.ok) { data.venues = r.venues; } fn(); }); }
+
+  /* ---------- Schedule ---------- */
+  function renderSch() {
+    var box = $('#tab-sch');
+    var list = data.upcoming;
+    if (!list.length) { box.innerHTML = '<p class="empty">Nothing scheduled in the next 60 days.</p>'; return; }
+    var html = '', day = '';
+    list.forEach(function (s) {
+      if (s.date !== day) { day = s.date; html += '<div class="dayh">' + fDate(s.date) + (s.date === data.today ? ' · Today' : '') + '</div>'; }
+      var title = s.type === 'school' ? s.school_name : s.type === 'help_out' ? 'Help-out' + (s.paid_by ? ' · paid by ' + s.paid_by : '') : (s.title || TYPE[s.type]);
+      var cap = s.type === 'small_group' ? ' · ' + s.roster.length + '/' + s.capacity + (s.pending ? ' (+' + s.pending + ' pending)' : '') : '';
+      html += '<div class="card" data-s="' + esc(s.session_id) + '">' +
+        '<div class="top"><h3>' + fTime(s.start) + '–' + fTime(s.end) + '</h3><span class="tag ' + s.type + '">' + TYPE[s.type] + '</span></div>' +
+        '<div class="meta"><b>' + esc(title) + '</b>' + cap + (s.venue ? ' · 📍 ' + esc(s.venue) : '') + '</div>' +
+        (s.roster.length ? '<ul class="roster">' + s.roster.map(function (r) {
+          return '<li><span>' + esc(r.child) + ' <span class="meta">· ' + esc(r.parent) + ' · <a href="https://wa.me/' + esc(r.phone) + '" target="_blank" rel="noopener">WhatsApp</a></span></span>' +
+            '<button type="button" class="b sm danger" data-cancelb="' + esc(r.booking_id) + '" data-child="' + esc(r.child) + '">Cancel</button></li>';
+        }).join('') + '</ul>' : '') +
+        '<div data-out></div>' +
+        (s.type === 'one_on_one' ? '' : '<div class="btns"><button type="button" class="b sm danger" data-cancels>Cancel whole session</button></div>') +
+        '</div>';
+    });
+    box.innerHTML = html;
+    $$('[data-cancelb]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!confirm('Cancel ' + b.dataset.child + "'s place? This removes it from your Calendar.")) return;
+        var card = b.closest('.card'); b.disabled = true;
+        api({ action: 'cancelBooking', booking_id: b.dataset.cancelb }).then(function (r) {
+          if (!r.ok) { b.disabled = false; toast(errText(r)); return; }
+          $('[data-out]', card).innerHTML = '<p style="font-weight:700">Cancelled. Tell the parent:</p>' + waBtn(r.whatsapp);
+          b.closest('li').remove();
+          refresh('data');
+        });
+      });
+    });
+    $$('[data-cancels]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = b.closest('.card');
+        if (!confirm('Cancel this whole session? It is removed from your Calendar and every booked child is cancelled.')) return;
+        b.disabled = true;
+        api({ action: 'cancelSession', session_id: card.dataset.s }).then(function (r) {
+          if (!r.ok) { b.disabled = false; toast(errText(r)); return; }
+          card.classList.add('done');
+          $$('.roster, .btns', card).forEach(function (e) { e.remove(); });
+          $('[data-out]', card).innerHTML = r.notify.length
+            ? '<p style="font-weight:700">Session cancelled. Tell each family:</p>' + r.notify.map(function (n) { return waBtn(n.whatsapp, 'WhatsApp ' + n.parent + ' (' + n.child + ')'); }).join('')
+            : '<p style="font-weight:700">Session cancelled. Nobody was booked.</p>';
+          refresh('data');
+        });
+      });
+    });
+  }
+
+  /* ---------- New session ---------- */
+  function timeOptions(sel) {
+    var o = '', st = data.settings.dayStart, end = data.settings.dayEnd;
+    for (var t = st; t <= addMin(end, -90); t = addMin(t, data.settings.slotMin)) o += '<option value="' + t + '"' + (t === sel ? ' selected' : '') + '>' + fTime(t) + '</option>';
+    return o;
+  }
+  function renderNew() {
+    var box = $('#tab-new');
+    box.innerHTML = '<form class="card" id="newForm" novalidate>' +
+      '<h2>New session</h2>' +
+      '<label>Class type' + seg('type', [['small_group', 'Small group'], ['school', 'School'], ['public', 'Public'], ['help_out', 'Help-out']], 'small_group') + '</label>' +
+      '<p class="meta" data-typehint></p>' +
+      '<div class="grid2"><label>Date<input type="date" name="date" min="' + data.today + '" required></label>' +
+      '<label>Start<select name="start">' + timeOptions('16:00') + '</select></label></div>' +
+      '<div class="grid2"><label>Length' + seg('dur', [[90, '1.5 h'], [120, '2 h']], 120) + '</label>' +
+      '<label data-for="small_group">Seats<input type="number" name="capacity" min="1" max="20" value="' + data.settings.groupCapacity + '"></label></div>' +
+      '<label data-for="school">School name<input name="school_name" maxlength="120" placeholder="e.g. SJK(C) Jelutong"></label>' +
+      '<label data-for="help_out">Paid by (coach)<input name="paid_by" maxlength="120" placeholder="Coach\'s name"></label>' +
+      venueFields() +
+      '<label>Title (optional)<input name="title" maxlength="120" placeholder="e.g. Kata basics, Heian Shodan"></label>' +
+      '<div class="grid2"><label>Rate RM (optional)<input name="rate_rm" inputmode="decimal" maxlength="20"></label>' +
+      '<label>Notes (optional)<input name="notes" maxlength="500"></label></div>' +
+      '<p class="meta" data-endhint></p>' +
+      '<div data-out></div>' +
+      '<button class="b pri" type="submit">Create &amp; add to Calendar</button></form>';
+    var f = $('#newForm');
+    wireSeg(f); wireVenue(f);
+    var HINT = { small_group: 'Parents will see this on the booking page and can take a seat.', school: 'Only on your Calendar and schedule — parents can\'t book it.', public: 'Only on your Calendar and schedule — parents can\'t book it.', help_out: 'Another coach\'s class you assist. Recorded as paid by that coach.' };
+    function sync() {
+      var ty = segVal(f, 'type');
+      $$('[data-for]', f).forEach(function (el) { el.classList.toggle('hidden', el.dataset.for !== ty); });
+      $('[data-typehint]', f).textContent = HINT[ty];
+      $('[data-endhint]', f).textContent = 'Ends at ' + fTime(addMin(f.start.value, +segVal(f, 'dur')));
+    }
+    $$('[data-seg] button', f).forEach(function (b) { b.addEventListener('click', function () { setTimeout(sync, 0); }); });
+    f.start.addEventListener('change', sync); sync();
+    var out = $('[data-out]', f);
+    function submit(force) {
+      var body = venuePayload(f, {
+        action: 'createSession', type: segVal(f, 'type'), date: f.date.value, start: f.start.value, duration_min: +segVal(f, 'dur'),
+        capacity: f.capacity.value, school_name: f.school_name.value, paid_by: f.paid_by.value, title: f.title.value,
+        rate_rm: f.rate_rm.value, notes: f.notes.value, force: !!force
+      });
+      if (!body.date) { out.innerHTML = '<p class="err">' + ERR.bad_date + '</p>'; return; }
+      if (!body.venue_id && !body.new_venue_name) { out.innerHTML = '<p class="err">' + ERR.missing_venue + '</p>'; return; }
+      var btn = $('button[type=submit]', f); btn.disabled = true;
+      api(body).then(function (r) {
+        btn.disabled = false;
+        if (!r.ok) { out.innerHTML = '<p class="err">' + esc(errText(r)) + '</p>'; return; }
+        if (r.needsConfirm) {
+          if (r.venue_id) refreshVenuesThen(function () { $('[data-venue]', f).innerHTML = venueOptions(r.venue_id); $('[data-newvenue]', f).classList.add('hidden'); });
+          out.innerHTML = warnBox(r.warnings, 'Create anyway');
+          $('[data-force]', out).addEventListener('click', function () { if (r.venue_id) $('[data-venue]', f).value = r.venue_id; submit(true); });
+          $('[data-unforce]', out).addEventListener('click', function () { out.innerHTML = ''; });
+          return;
+        }
+        if (body.venue_id) store('storm_last_venue', body.venue_id);
+        toast('Session created ✓');
+        tab = 'sch'; refresh('quiet');
+      });
+    }
+    f.addEventListener('submit', function (e) { e.preventDefault(); submit(false); });
+  }
+
+  /* ---------- Venues ---------- */
+  function renderVen() {
+    var box = $('#tab-ven');
+    box.innerHTML = '<div class="card"><h2>Venues</h2>' +
+      (data.venues.length ? data.venues.map(function (v) {
+        return '<div class="venue' + (v.active ? '' : ' off') + '"><div><b>' + esc(v.name) + '</b><div class="meta">' + esc(v.address || '') + '</div></div>' +
+          '<button type="button" class="b sm" data-v="' + esc(v.venue_id) + '" data-on="' + (v.active ? '0' : '1') + '">' + (v.active ? 'Hide' : 'Show') + '</button></div>';
+      }).join('') : '<p class="meta">No venues yet. Add one below, or type a new one when approving.</p>') + '</div>' +
+      '<form class="card" id="venForm"><h3>Add venue</h3><div class="grid2"><label>Name<input name="name" required maxlength="100"></label>' +
+      '<label>Address / area<input name="address" maxlength="200"></label></div><button class="b pri" type="submit">Add venue</button></form>';
+    $$('[data-v]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        api({ action: 'setVenueActive', venue_id: b.dataset.v, active: b.dataset.on === '1' }).then(function () { refresh('quiet'); });
+      });
+    });
+    $('#venForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      api({ action: 'addVenue', name: f.name.value, address: f.address.value }).then(function (r) {
+        if (!r.ok) { toast(errText(r)); return; }
+        toast('Venue saved ✓'); refresh('quiet');
+      });
+    });
+  }
+
+  /* ---------- login ---------- */
+  function showApp(on) {
+    $('#login').classList.toggle('hidden', on);
+    ['#tabs', '#refresh', '#logout'].forEach(function (s) { $(s).classList.toggle('hidden', !on); });
+    if (!on) $$('main > section[id^=tab-]').forEach(function (s) { s.classList.add('hidden'); });
+  }
+  function logout() { KEY = null; store('storm_admin_key', null); showApp(false); }
+  $('#logout').addEventListener('click', logout);
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    KEY = $('#key').value.trim();
+    $('#loginErr').textContent = '';
+    api({ action: 'adminInit' }).then(function (r) {
+      if (!r.ok) { $('#loginErr').textContent = errText(r); KEY = null; return; }
+      store('storm_admin_key', KEY); data = r; showApp(true); render();
+    });
+  });
+
+  if (!API) { $('#noapi').classList.remove('hidden'); return; }
+  KEY = load('storm_admin_key');
+  if (KEY) { showApp(true); $('#tab-req').classList.remove('hidden'); refresh(); } else showApp(false);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && KEY && data && !$('.card.done')) refresh('quiet'); });
+})();
+</script>
+</body>
+</html>
